@@ -9,20 +9,20 @@ on:
 jobs:
   laravel-tests:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
       with:
-        php-version: '8.2' # Atualizado para compatibilidade com Laravel 12
+        php-version: '8.5' # Atualizado para compatibilidade com Laravel 12
         extensions: curl,fileinfo,intl,mbstring,xml, ctype, iconv, mysql, sqlite, pdo_sqlite
         coverage: none
     - uses: actions/checkout@v4
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.example', '.env');"
     - name: Install Dependencies
-      run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+      run: composer install -q --no-ansi --no-interaction --no-progress --prefer-dist
     - name: Generate Key
       run: php artisan key:generate
     - name: Install/Update Passport
