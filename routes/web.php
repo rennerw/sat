@@ -18,7 +18,7 @@ Route::middleware("auth")->group( function() {
         Route::get('/cliente/novo', 'create')->name('create');
         Route::post('/cliente','store')->name('store');
         Route::put('/cliente/{client}', 'update')->name('update');
-        Route::delete('/cliente/{client}','destroy')->middleware('freshApiToken')->name('destroy');
+        Route::delete('/cliente/{client}','destroy');
     });
 });
 
