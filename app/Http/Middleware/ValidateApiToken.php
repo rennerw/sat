@@ -15,11 +15,12 @@ class ValidateApiToken
             return $next($request);
         }
 
-        if (!$request->user() || !$request->user()->token()) {
-            return response()->json([
-                'error' => 'Unauthenticated',
-            ], 401);
-        }
+        if( !$request->user()->guard(['web']) )
+            if (!$request->user() || !$request->user()->token()) {
+                return response()->json([
+                    'error' => 'Unauthenticated',
+                ], 401);
+            }
 
         $token = $request->user()->token();
         
@@ -28,7 +29,7 @@ class ValidateApiToken
         ? now()->addMinutes(config('session.lifetime')) 
         : $token->expires_at;
 
-        if ($expiration->isPast()) {
+        if ($expiration && $expiration->isPast()) {
             return response()->json([
                 'error' => 'Token expired',
             ], 401);
