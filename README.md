@@ -10,14 +10,12 @@ Siga os passos abaixo para configurar o ambiente de desenvolvimento e habilitar 
 ---
 
 ### 1. Instalar Dependências do PHP
-Instale todas as bibliotecas do framework através do Composer:
+Instale todas as bibliotecas do framework através do script setup no composer.json:
 ```bash
-composer install
+composer setup
 ```
-### 2. npm install
-### 3. php artisan migrate
-### 4. php artisan install:api --passport
-### 5. inserir secrets no .env 
+
+### 2. inserir secrets no .env 
 ```bash
 PASSPORT_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
 <private key here>
