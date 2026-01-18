@@ -37,7 +37,7 @@ class UpdateRequest extends FormRequest
             'email' => 'required|email|max:255',
             'cep' => 'required|regex:/\d{5}\-\d{3}/m|max:9|min:9',
             'rua' => 'required|max:255|min:3',
-            'bairro' => 'required|max:255|min:3',
+            'bairro' => 'required|max:255|min:1',
             'numero' => 'required|max:10|min:1',
             'complemento' => 'nullable|max:255|min:3',
             'cidade' => 'required|max:255',

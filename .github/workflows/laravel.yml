@@ -17,7 +17,7 @@ jobs:
       with:
         php-version: '8.5' # Atualizado para compatibilidade com Laravel 12
         extensions: curl,fileinfo,intl,mbstring,xml, ctype, iconv, mysql, sqlite, pdo_sqlite
-        coverage: none
+        coverage: xdebug, pcov
     - uses: actions/checkout@v4
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.example', '.env');"
@@ -32,4 +32,9 @@ jobs:
     - name: Directory Permissions
       run: chmod -R 777 storage bootstrap/cache
     - name: Execute tests (Unit and Feature tests) via PHPUnit/Pest
-      run: php artisan test
+      run: php artisan test --coverage-clover clover.xml
+    - name: Coverage Check
+      uses: docker://ghcr.io/ericsizemore/phpunit-coverage-check-action
+      with:
+        clover_file: 'clover.xml'
+        threshold: 30 #pq eu nao fiz o coverage de tuuuudo mas o ideal é 80+
